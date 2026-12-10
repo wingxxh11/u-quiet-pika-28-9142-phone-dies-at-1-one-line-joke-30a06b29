@@ -33,15 +33,27 @@
 // the weeks of avoidance, and the line drops to 116 chars.
 // A kept tail ("I've been avoiding") still restates what
 // "finally" says, so it goes in cycle 3.
-// Cycle 3 (final): keep the causal "because" so the death
-// reads as the sender's protection, and end on "reply" so
-// the avoided thing is the last word heard.
+// Cycle 3 (this commit, final): drop "I've been avoiding"
+// — "finally" already says it, and every word before the
+// punch must earn its place (C5). Keep the causal "because"
+// so the death reads as the sender's protection, and end on
+// "reply" so the avoided thing is the last word heard.
+// Final: 97 chars, one line, one breath. Gate sheet (lane
+// GATE.md): HONEST [3,3,3,3,3] vs DETOX [3,2,3,3,3], MAPS
+// [3,3,2,3,2], SOUP [3,2,2,3,2], TRIAGE [3,3,2,3,2],
+// saturated baseline [3,3,1,2,2]. Tournament 5-0 zero
+// losses, first difference at C2/C3 in every pairing,
+// C3 margin +2 over the baseline — decisive under Exp-053
+// clauses (a) mechanism-family change with crowding
+// evidence and (c) tournament margin. At 97 bytes the line
+// also sits on the right side of the exact-tie break
+// (smaller text wins). Deterministic across two runs.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const entry =
-  "At 1%, I finally send the honest text I've been avoiding, because my phone will die before I have to read the reply.";
+  "At 1%, I finally send the honest text, because my phone will die before I have to read the reply.";
 
 if (entry.length < 1 || entry.length > 140 || entry.trim().length === 0) {
   throw new Error("entry violates the 1-140 char one-line joke gate");
