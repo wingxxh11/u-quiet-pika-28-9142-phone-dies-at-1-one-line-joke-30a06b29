@@ -29,8 +29,10 @@
 // backstory ("I have been drafting for weeks", 128 chars),
 // which spends breath before the punch and tells the reader
 // what "finally" already implies (gate C5 was 2).
-// Cycle 2 (next commit): cut the drafting clause; "finally"
-// alone carries the weeks of avoidance.
+// Cycle 2: cut the drafting clause; "finally" alone carries
+// the weeks of avoidance, and the line drops to 116 chars.
+// A kept tail ("I've been avoiding") still restates what
+// "finally" says, so it goes in cycle 3.
 // Cycle 3 (final): keep the causal "because" so the death
 // reads as the sender's protection, and end on "reply" so
 // the avoided thing is the last word heard.
@@ -39,7 +41,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const entry =
-  "At 1%, I finally send the honest text I have been drafting for weeks, because my phone will die before I have to read the reply.";
+  "At 1%, I finally send the honest text I've been avoiding, because my phone will die before I have to read the reply.";
 
 if (entry.length < 1 || entry.length > 140 || entry.trim().length === 0) {
   throw new Error("entry violates the 1-140 char one-line joke gate");
